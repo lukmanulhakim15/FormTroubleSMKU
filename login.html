@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin - IT Support Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0b5cab;
+      --primary-hover: #084985;
+      --glass-bg: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --input-bg: #f8fafc;
+      --input-border: #e2e8f0;
+      --input-focus: #0ea5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #031530;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(135deg, #020b18 0%, #072246 50%, #031530 100%);
+      background-size: 50px 50px, 50px 50px, 100% 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 520px;
+      height: 260px;
+      top: -80px;
+      left: -100px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(14, 165, 233, 0.8) 40%, rgba(3, 105, 161, 0.1) 100%);
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 0 85%);
+      transform: rotate(-15deg);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    body::after {
+      width: 500px;
+      height: 280px;
+      bottom: -100px;
+      right: -90px;
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.2) 0%, rgba(56, 189, 248, 0.8) 60%, rgba(255, 255, 255, 0.9) 100%);
+      clip-path: polygon(30% 0, 100% 15%, 100% 100%, 0 100%);
+      transform: rotate(-10deg);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      padding: 38px 34px;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .icon-badge {
+      width: 220px;
+      height: 76px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .icon-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .header-section h1 {
+      color: var(--text-main);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .header-section p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    label i {
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input.has-toggle {
+      padding-right: 46px;
+    }
+
+    input:focus {
+      background: #ffffff;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-password:hover {
+      color: var(--primary);
+    }
+
+    .error-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .error-box.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-submit {
+      margin-top: 4px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #0757a6 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px -5px rgba(7, 87, 166, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(7, 87, 166, 0.45);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .back-wrap {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #475569;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 520px) {
+      body {
+        padding: 14px 12px;
+        min-height: 100dvh;
+      }
+
+      .card {
+        padding: 26px 18px;
+        border-radius: 18px;
+      }
+
+      .icon-badge {
+        width: 170px;
+        height: 64px;
+      }
+
+      .header-section h1 {
+        font-size: 21px;
+      }
+
+      .header-section p {
+        font-size: 12.5px;
+      }
+
+      input {
+        font-size: 16px;
+        min-height: 48px;
+      }
+
+      .btn-submit {
+        min-height: 50px;
+        font-size: 14.5px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .card {
+        padding: 22px 14px;
+      }
+
+      .header-section h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="card">
+    <div class="header-section">
+      <div class="icon-badge">
+        <img src="images/Logo-smku.png" alt="Logo PT. Samugara Multikarya Utama">
+      </div>
+      <div>
+        <span class="admin-pill"><i class="fa-solid fa-lock"></i> Akses Khusus Admin</span>
+      </div>
+      <h1>Login Admin</h1>
+      <p>Masukkan username dan password admin untuk membuka data Trouble IT</p>
+    </div>
+
+    <form id="loginForm" class="form-grid" autocomplete="off">
+      <div class="form-group">
+        <label for="username"><i class="fa-solid fa-user-shield"></i> Username</label>
+        <input type="text" id="username" name="username" required placeholder="Masukkan username" autocomplete="username" autofocus>
+      </div>
+
+      <div class="form-group">
+        <label for="password"><i class="fa-solid fa-key"></i> Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" name="password" class="has-toggle" required placeholder="Masukkan password" autocomplete="current-password">
+          <button type="button" id="togglePassword" class="toggle-password" aria-label="Tampilkan atau sembunyikan password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-box" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="errorText">Username atau password salah.</span>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>Masuk ke Halaman Admin</span>
+      </button>
+    </form>
+
+    <div class="back-wrap">
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Kembali ke Formulir Trouble IT</span>
+      </a>
+    </div>
+
+    <div class="footer-note">
+      &copy; 2026 IT Department - Admin Access
+    </div>
+  </div>
+</div>
+
+<script>
+  const AUTH_KEY = 'it_admin_auth';
+  // Setiap kali masuk halaman login, reset sesi agar selalu memaksa login
+  sessionStorage.removeItem(AUTH_KEY);
+
+  const loginForm = document.getElementById('loginForm');
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('togglePassword');
+  const errorBox = document.getElementById('errorBox');
+  const errorText = document.getElementById('errorText');
+
+  togglePasswordBtn.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    togglePasswordBtn.innerHTML = isPassword
+      ? '<i class="fa-regular fa-eye-slash"></i>'
+      : '<i class="fa-regular fa-eye"></i>';
+  });
+
+  function hideError() {
+    errorBox.classList.remove('show');
+  }
+
+  usernameInput.addEventListener('input', hideError);
+  passwordInput.addEventListener('input', hideError);
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    hideError();
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (username.toLowerCase() === 'admin' && password === '4321') {
+      sessionStorage.setItem(AUTH_KEY, 'true');
+      window.location.replace('admin.html');
+      return;
+    }
+
+    errorText.textContent = 'Username atau password salah! Hanya admin yang dapat masuk.';
+    errorBox.classList.add('show');
+    passwordInput.value = '';
+    passwordInput.focus();
+  });
+</script>
+
+</body>
+</html>
