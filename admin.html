@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - IT Support Portal</title>
+  <script>
+    if (sessionStorage.getItem('it_admin_auth') !== 'true') {
+      document.documentElement.style.display = 'none';
+      window.location.replace('login.html');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0b5cab;
+      --primary-hover: #084985;
+      --glass-bg: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --input-bg: #f8fafc;
+      --input-border: #e2e8f0;
+      --input-focus: #0ea5e9;
+      --menunggu-bg: #fef3c7;
+      --menunggu-text: #b45309;
+      --menunggu-border: #fcd34d;
+      --done-bg: #dcfce7;
+      --done-text: #15803d;
+      --done-border: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #031530;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(135deg, #020b18 0%, #072246 50%, #031530 100%);
+      background-size: 50px 50px, 50px 50px, 100% 100%;
+      min-height: 100vh;
+      padding: 28px 18px;
+      position: relative;
+      overflow-x: hidden;
+      color: var(--text-main);
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 520px;
+      height: 260px;
+      top: -80px;
+      left: -100px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(14, 165, 233, 0.8) 40%, rgba(3, 105, 161, 0.1) 100%);
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 0 85%);
+      transform: rotate(-15deg);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    body::after {
+      width: 500px;
+      height: 280px;
+      bottom: -100px;
+      right: -90px;
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.2) 0%, rgba(56, 189, 248, 0.8) 60%, rgba(255, 255, 255, 0.9) 100%);
+      clip-path: polygon(30% 0, 100% 15%, 100% 100%, 0 100%);
+      transform: rotate(-10deg);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      padding: 32px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      width: 170px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .title-group h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0757a6 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(7, 87, 166, 0.45);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(7, 87, 166, 0.55);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Summary Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .stat-total .stat-icon {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .stat-menunggu .stat-icon {
+      background: var(--menunggu-bg);
+      color: var(--menunggu-text);
+    }
+
+    .stat-menunggu .stat-value {
+      color: #b45309;
+    }
+
+    .stat-done .stat-icon {
+      background: var(--done-bg);
+      color: var(--done-text);
+    }
+
+    .stat-done .stat-value {
+      color: #15803d;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 460px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      background: #ffffff;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .filter-select {
+      padding: 10px 14px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--input-focus);
+      background: #ffffff;
+    }
+
+    /* Alert / Feedback */
+    .alert-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .alert-banner.error {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-banner.info {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 14px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 14px 14px;
+      font-size: 13px;
+      color: var(--text-main);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .badge-queue {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .badge-dept {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .wa-link:hover {
+      background: #bbf7d0;
+    }
+
+    .cell-muted {
+      color: var(--text-muted);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .cell-issue {
+      min-width: 220px;
+      max-width: 320px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cell-reqid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #475569;
+      max-width: 150px;
+      word-break: break-all;
+    }
+
+    /* Status Dropdown */
+    .status-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 136px;
+    }
+
+    .status-select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .status-select.status-menunggu {
+      background: var(--menunggu-bg);
+      color: var(--menunggu-text);
+      border: 1.5px solid var(--menunggu-border);
+    }
+
+    .status-select.status-done {
+      background: var(--done-bg);
+      color: var(--done-text);
+      border: 1.5px solid var(--done-border);
+    }
+
+    .status-select:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .saving-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .saving-hint.visible {
+      display: inline-flex;
+    }
+
+    /* Empty & Loading State */
+    .state-box {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    .state-box i {
+      font-size: 32px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .state-box h3 {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .state-box p {
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #64748b;
+      font-size: 11.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0f172a;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+      display: none;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .toast.show {
+      display: inline-flex;
+      animation: slideUp 0.25s ease;
+    }
+
+    .toast.success {
+      background: #15803d;
+    }
+
+    .toast.error {
+      background: #b91c1c;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 900px) {
+      .card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-wrap {
+        border: none;
+        background: transparent;
+        overflow-x: visible;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      }
+
+      tbody tr:hover {
+        background: #ffffff;
+      }
+
+      tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 9px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        text-align: right;
+      }
+
+      tbody td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 800;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        text-align: left;
+        flex: 0 0 115px;
+      }
+
+      .cell-issue,
+      .cell-reqid {
+        max-width: none;
+        min-width: 0;
+        text-align: right;
+      }
+
+      .status-cell-wrap {
+        min-width: 150px;
+        align-items: flex-end;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 12px 10px;
+      }
+
+      .card {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+
+      .title-group h1 {
+        font-size: 20px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+      }
+
+      .topbar-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      tbody td {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
+      }
+
+      tbody td::before {
+        flex: none;
+      }
+
+      .cell-issue,
+      .cell-reqid {
+        text-align: left;
+      }
+
+      .status-cell-wrap {
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .status-select {
+        min-height: 44px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+  <div class="card">
+    <div class="topbar">
+      <div class="brand-block">
+        <div class="logo-box">
+          <img src="images/Logo-smku.png" alt="Logo PT. Samugara Multikarya Utama">
+        </div>
+        <div class="title-group">
+          <h1>Admin Panel - Trouble IT</h1>
+          <p>Monitoring laporan kendala teknis &amp; pembaruan status penanganan</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-secondary">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Kembali ke Form</span>
+        </a>
+        <button type="button" id="refreshBtn" class="btn btn-primary">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Refresh Data</span>
+        </button>
+        <button type="button" id="logoutBtn" class="btn btn-danger">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-total">
+        <div>
+          <div class="stat-label">Total Request</div>
+          <div class="stat-value" id="totalCount">0</div>
+        </div>
+        <div class="stat-icon">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+      </div>
+
+      <div class="stat-card stat-menunggu">
+        <div>
+          <div class="stat-label">Menunggu</div>
+          <div class="stat-value" id="menungguCount">0</div>
+        </div>
+        <div class="stat-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+      </div>
+
+      <div class="stat-card stat-done">
+        <div>
+          <div class="stat-label">Done</div>
+          <div class="stat-value" id="doneCount">0</div>
+        </div>
+        <div class="stat-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+      </div>
+    </div>
+
+    <div id="alertBanner" class="alert-banner"></div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Cari nama, email, no antrian, divisi, kendala, request ID...">
+      </div>
+
+      <div class="filter-group">
+        <label for="statusFilter" class="filter-label">Filter Status:</label>
+        <select id="statusFilter" class="filter-select">
+          <option value="ALL">Semua Status</option>
+          <option value="Menunggu">Menunggu</option>
+          <option value="Done">Done</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="dataContainer" class="table-wrap">
+      <div class="state-box">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <h3>Memuat Data Request...</h3>
+        <p>Mengambil data terbaru dari Google Sheets.</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span id="showingInfo">Menampilkan 0 data</span>
+      <span>&copy; 2026 IT Department - Admin Trouble IT</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwK9zdTKENnaAHrByRLIpp6vEk6NEfUoHLt4LVg7zc-mnhL_bN6GhNnqKruDmybeP6f/exec';
+
+  const refreshBtn = document.getElementById('refreshBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const searchInput = document.getElementById('searchInput');
+  const statusFilter = document.getElementById('statusFilter');
+  const dataContainer = document.getElementById('dataContainer');
+  const alertBanner = document.getElementById('alertBanner');
+  const totalCountEl = document.getElementById('totalCount');
+  const menungguCountEl = document.getElementById('menungguCount');
+  const doneCountEl = document.getElementById('doneCount');
+  const showingInfoEl = document.getElementById('showingInfo');
+  const toastEl = document.getElementById('toast');
+
+  let allRows = [];
+  let toastTimer = null;
+
+  function showToast(message, type = 'success') {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastEl.className = 'toast show ' + type;
+    toastEl.innerHTML = '';
+    const icon = document.createElement('i');
+    icon.className = type === 'success'
+      ? 'fa-solid fa-circle-check'
+      : 'fa-solid fa-triangle-exclamation';
+    const text = document.createElement('span');
+    text.textContent = message;
+    toastEl.appendChild(icon);
+    toastEl.appendChild(text);
+
+    toastTimer = setTimeout(() => {
+      toastEl.className = 'toast';
+    }, 3200);
+  }
+
+  function setAlert(type, message) {
+    if (!message) {
+      alertBanner.className = 'alert-banner';
+      alertBanner.textContent = '';
+      return;
+    }
+    alertBanner.className = 'alert-banner ' + type;
+    alertBanner.innerHTML = '';
+    const icon = document.createElement('i');
+    icon.className = type === 'error'
+      ? 'fa-solid fa-triangle-exclamation'
+      : 'fa-solid fa-circle-info';
+    icon.style.marginTop = '2px';
+    const span = document.createElement('span');
+    span.textContent = message;
+    alertBanner.appendChild(icon);
+    alertBanner.appendChild(span);
+  }
+
+  function callJsonp(params) {
+    return new Promise((resolve, reject) => {
+      const callbackName = 'adminCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => {
+        cleanup();
+        reject(new Error('Koneksi timeout saat menghubungi server.'));
+      }, 12000);
+
+      function cleanup() {
+        delete window[callbackName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[callbackName] = data => {
+        clearTimeout(timeout);
+        cleanup();
+        resolve(data);
+      };
+
+      script.onerror = () => {
+        clearTimeout(timeout);
+        cleanup();
+        reject(new Error('Gagal memuat respon JSONP. Pastikan Apps Script terbaru sudah di-deploy.'));
+      };
+
+      const query = new URLSearchParams({
+        ...params,
+        callback: callbackName,
+        _ts: String(Date.now())
+      });
+      script.src = SCRIPT_URL + '?' + query.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  async function fetchApiGet(params) {
+    let fetchDiagnostic = '';
+
+    if (window.location.protocol !== 'file:') {
+      try {
+        const query = new URLSearchParams({ ...params, _ts: String(Date.now()) });
+        const res = await fetch(SCRIPT_URL + '?' + query.toString(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (_) {
+          if (text.includes('FORM TROUBLE IT AKTIF')) {
+            throw new Error('OUTDATED_DEPLOYMENT');
+          }
+          const cleanPreview = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+          fetchDiagnostic = 'HTTP ' + res.status + ' bukan JSON: ' + (cleanPreview || '(kosong)');
+        }
+      } catch (err) {
+        if (err && err.message === 'OUTDATED_DEPLOYMENT') {
+          throw err;
+        }
+        fetchDiagnostic = err && err.message ? err.message : '';
+      }
+    }
+
+    try {
+      return await callJsonp(params);
+    } catch (jsonpErr) {
+      if (fetchDiagnostic) {
+        throw new Error(fetchDiagnostic);
+      }
+      throw jsonpErr;
+    }
+  }
+
+  async function fetchApiUpdateStatus(payload) {
+    if (window.location.protocol !== 'file:') {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateStatus',
+            requestId: payload.requestId,
+            rowNumber: payload.rowNumber,
+            status: payload.status
+          })
+        });
+        const text = await res.text();
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.result === 'success') {
+          return parsed;
+        }
+        if (parsed && parsed.result === 'error') {
+          throw new Error(parsed.error || 'Gagal memperbarui status.');
+        }
+      } catch (err) {
+        if (err && err.message && !err.message.includes('JSON') && !err.message.includes('Failed to fetch')) {
+          throw err;
+        }
+      }
+    }
+
+    return callJsonp({
+      action: 'updateStatus',
+      requestId: payload.requestId || '',
+      rowNumber: payload.rowNumber || '',
+      status: payload.status
+    });
+  }
+
+  function normalizeStatus(status) {
+    return String(status || '').trim().toLowerCase() === 'done' ? 'Done' : 'Menunggu';
+  }
+
+  function updateSummaryStats() {
+    const total = allRows.length;
+    let done = 0;
+    let menunggu = 0;
+
+    allRows.forEach(item => {
+      if (normalizeStatus(item.status) === 'Done') done++;
+      else menunggu++;
+    });
+
+    totalCountEl.textContent = String(total);
+    menungguCountEl.textContent = String(menunggu);
+    doneCountEl.textContent = String(done);
+  }
+
+  function getFilteredRows() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    const selectedStatus = statusFilter.value;
+
+    return allRows.filter(item => {
+      const normalizedStatus = normalizeStatus(item.status);
+      if (selectedStatus !== 'ALL' && normalizedStatus !== selectedStatus) {
+        return false;
+      }
+
+      if (!keyword) return true;
+
+      const haystack = [
+        item.noAntrian,
+        item.nama,
+        item.email,
+        item.tanggal,
+        item.timestamp,
+        item.divisi,
+        item.errorIssue,
+        item.keterangan,
+        item.whatsapp,
+        item.requestId,
+        normalizedStatus
+      ].join(' ').toLowerCase();
+
+      return haystack.includes(keyword);
+    });
+  }
+
+  function createCell(label, contentNodeOrText, className = '') {
+    const td = document.createElement('td');
+    td.setAttribute('data-label', label);
+    if (className) td.className = className;
+
+    if (typeof contentNodeOrText === 'string') {
+      td.textContent = contentNodeOrText || '-';
+    } else if (contentNodeOrText) {
+      td.appendChild(contentNodeOrText);
+    }
+    return td;
+  }
+
+  function renderTable() {
+    const rows = getFilteredRows();
+    showingInfoEl.textContent = 'Menampilkan ' + rows.length + ' dari ' + allRows.length + ' data';
+
+    if (!allRows.length) {
+      dataContainer.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'state-box';
+      box.innerHTML =
+        '<i class="fa-regular fa-folder-open"></i>' +
+        '<h3>Belum Ada Data Request</h3>' +
+        '<p>Data laporan kendala teknis dari formulir akan muncul di sini.</p>';
+      dataContainer.appendChild(box);
+      return;
+    }
+
+    if (!rows.length) {
+      dataContainer.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'state-box';
+      box.innerHTML =
+        '<i class="fa-solid fa-filter-circle-xmark"></i>' +
+        '<h3>Data Tidak Ditemukan</h3>' +
+        '<p>Tidak ada data yang cocok dengan pencarian atau filter status saat ini.</p>';
+      dataContainer.appendChild(box);
+      return;
+    }
+
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    const headers = [
+      'No Antrian',
+      'Nama Lengkap',
+      'Email Staff',
+      'Tanggal',
+      'Timestamp',
+      'Error Issue',
+      'Departement / Divisi',
+      'Keterangan',
+      'Nomer Whatsapp',
+      'Status',
+      'Request ID'
+    ];
+
+    headers.forEach(text => {
+      const th = document.createElement('th');
+      th.textContent = text;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+
+    const tbody = document.createElement('tbody');
+
+    rows.forEach(item => {
+      const tr = document.createElement('tr');
+
+      const queueBadge = document.createElement('span');
+      queueBadge.className = 'badge-queue';
+      queueBadge.textContent = item.noAntrian || '-';
+
+      const deptBadge = document.createElement('span');
+      deptBadge.className = 'badge-dept';
+      deptBadge.textContent = item.divisi || '-';
+
+      let waContent = '-';
+      const waRaw = String(item.whatsapp || '').trim();
+      if (waRaw) {
+        let waDigits = waRaw.replace(/[^\d]/g, '');
+        if (waDigits.startsWith('0')) waDigits = '62' + waDigits.slice(1);
+        if (waDigits.length >= 8) {
+          const waAnchor = document.createElement('a');
+          waAnchor.className = 'wa-link';
+          const replyTemplate =
+            'Halo ' + (item.nama || 'Bapak/Ibu') + ', dari Tim IT Support menindaklanjuti tiket ' +
+            (item.noAntrian || '-') +
+            (item.errorIssue ? ' (' + item.errorIssue + ')' : '') +
+            '. Apakah kendalanya masih terjadi dan bisa kami bantu cek sekarang?';
+          waAnchor.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(replyTemplate);
+          waAnchor.target = '_blank';
+          waAnchor.rel = 'noopener noreferrer';
+          waAnchor.title = 'Balas WA user dengan template balasan';
+          waAnchor.innerHTML = '<i class="fa-brands fa-whatsapp"></i>';
+          const waSpan = document.createElement('span');
+          waSpan.textContent = waRaw;
+          waAnchor.appendChild(waSpan);
+          waContent = waAnchor;
+        } else {
+          waContent = waRaw;
+        }
+      }
+
+      const statusWrap = document.createElement('div');
+      statusWrap.className = 'status-cell-wrap';
+
+      const currentStatus = normalizeStatus(item.status);
+      const select = document.createElement('select');
+      select.className = 'status-select ' + (currentStatus === 'Done' ? 'status-done' : 'status-menunggu');
+      select.setAttribute('aria-label', 'Ubah status ' + (item.noAntrian || item.nama || 'request'));
+
+      ['Menunggu', 'Done'].forEach(optValue => {
+        const option = document.createElement('option');
+        option.value = optValue;
+        option.textContent = optValue;
+        if (optValue === currentStatus) option.selected = true;
+        select.appendChild(option);
+      });
+
+      const savingHint = document.createElement('span');
+      savingHint.className = 'saving-hint';
+      savingHint.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Menyimpan...';
+
+      select.addEventListener('change', async () => {
+        const previousStatus = normalizeStatus(item.status);
+        const nextStatus = select.value;
+
+        select.disabled = true;
+        savingHint.classList.add('visible');
+        select.className = 'status-select ' + (nextStatus === 'Done' ? 'status-done' : 'status-menunggu');
+
+        try {
+          const response = await fetchApiUpdateStatus({
+            requestId: item.requestId,
+            rowNumber: item.rowNumber,
+            status: nextStatus
+          });
+
+          if (!response || response.result !== 'success') {
+            throw new Error((response && response.error) || 'Gagal memperbarui status.');
+          }
+
+          item.status = response.status || nextStatus;
+          updateSummaryStats();
+          showToast('Status ' + (item.noAntrian || item.nama) + ' diubah ke ' + item.status, 'success');
+
+          if (statusFilter.value !== 'ALL' && statusFilter.value !== item.status) {
+            renderTable();
+          }
+        } catch (error) {
+          item.status = previousStatus;
+          select.value = previousStatus;
+          select.className = 'status-select ' + (previousStatus === 'Done' ? 'status-done' : 'status-menunggu');
+          showToast(error.message || 'Gagal menyimpan perubahan status.', 'error');
+        } finally {
+          select.disabled = false;
+          savingHint.classList.remove('visible');
+        }
+      });
+
+      statusWrap.appendChild(select);
+      statusWrap.appendChild(savingHint);
+
+      tr.appendChild(createCell('No Antrian', queueBadge));
+      tr.appendChild(createCell('Nama Lengkap', item.nama || '-'));
+      tr.appendChild(createCell('Email Staff', item.email || '-', 'cell-muted'));
+      tr.appendChild(createCell('Tanggal', item.tanggal || '-', 'cell-muted'));
+      tr.appendChild(createCell('Timestamp', item.timestamp || '-', 'cell-muted'));
+      tr.appendChild(createCell('Error Issue', item.errorIssue || '-'));
+      tr.appendChild(createCell('Departement / Divisi', deptBadge));
+      tr.appendChild(createCell('Keterangan', item.keterangan || '-', 'cell-issue'));
+      tr.appendChild(createCell('Nomer Whatsapp', waContent));
+      tr.appendChild(createCell('Status', statusWrap));
+      tr.appendChild(createCell('Request ID', item.requestId || '-', 'cell-reqid'));
+
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+
+    dataContainer.innerHTML = '';
+    dataContainer.appendChild(table);
+  }
+
+  async function loadData() {
+    refreshBtn.disabled = true;
+    refreshBtn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> <span>Memuat...</span>';
+    setAlert('', '');
+
+    dataContainer.innerHTML =
+      '<div class="state-box">' +
+      '<i class="fa-solid fa-circle-notch fa-spin"></i>' +
+      '<h3>Memuat Data Request...</h3>' +
+      '<p>Mengambil data terbaru dari Google Sheets.</p>' +
+      '</div>';
+
+    try {
+      const response = await fetchApiGet({ action: 'list' });
+
+      if (!response || response.result !== 'success' || !Array.isArray(response.data)) {
+        const preview = JSON.stringify(response);
+        throw new Error(
+          (response && response.error) ||
+          ('Format respon server tidak valid (' + (preview ? preview.slice(0, 160) : 'kosong') + ').')
+        );
+      }
+
+      allRows = response.data;
+      updateSummaryStats();
+      renderTable();
+    } catch (error) {
+      allRows = [];
+      updateSummaryStats();
+      showingInfoEl.textContent = 'Menampilkan 0 data';
+
+      const msg = error && error.message === 'OUTDATED_DEPLOYMENT'
+        ? 'Backend Google Apps Script masih versi lama. Silakan update kode di apps-script-backend-final-fix-kolom-rapi.gs lalu Deploy -> Manage deployments -> Edit -> New version.'
+        : (error.message || 'Gagal memuat data dari backend.') +
+          ' Pastikan Google Apps Script terbaru sudah di-deploy dengan akses Anyone.';
+
+      setAlert('error', msg);
+      dataContainer.innerHTML =
+        '<div class="state-box">' +
+        '<i class="fa-solid fa-triangle-exclamation" style="color:#dc2626;"></i>' +
+        '<h3>Gagal Memuat Data</h3>' +
+        '<p>Klik Refresh Data setelah memastikan deployment Google Apps Script aktif.</p>' +
+        '</div>';
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.innerHTML = '<i class="fa-solid fa-rotate"></i> <span>Refresh Data</span>';
+    }
+  }
+
+  refreshBtn.addEventListener('click', loadData);
+  logoutBtn.addEventListener('click', () => {
+    sessionStorage.removeItem('it_admin_auth');
+    window.location.replace('login.html');
+  });
+  searchInput.addEventListener('input', renderTable);
+  statusFilter.addEventListener('change', renderTable);
+
+  if (sessionStorage.getItem('it_admin_auth') === 'true') {
+    loadData();
+  } else {
+    window.location.replace('login.html');
+  }
+</script>
+
+</body>
+</html>
