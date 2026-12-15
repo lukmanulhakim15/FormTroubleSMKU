@@ -151,6 +151,38 @@
       font-size: 14px;
     }
 
+    .admin-nav-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #0757a6 0%, #0ea5e9 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      box-shadow: 0 8px 20px -5px rgba(7, 87, 166, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .admin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -5px rgba(7, 87, 166, 0.45);
+    }
+
+    .admin-btn:active {
+      transform: translateY(0);
+    }
+
     .form-grid {
       display: flex;
       flex-direction: column;
@@ -227,7 +259,67 @@
     .form-group {
       display: flex;
       flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.invalid input,
+    .form-group.invalid textarea {
+      border-color: #ef4444;
+      background: #fef2f2;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    .form-group.valid input,
+    .form-group.valid textarea {
+      border-color: #22c55e;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dc2626;
+      line-height: 1.4;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field-error.visible {
+      display: flex;
+    }
+
+    .field-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .wa-status {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.35;
+    }
+
+    .wa-status.checking {
+      display: flex;
+      color: #0369a1;
+    }
+
+    .wa-status.valid {
+      display: flex;
+      color: #15803d;
+    }
+
+    .wa-status.invalid {
+      display: flex;
+      color: #dc2626;
     }
 
     label {
@@ -437,55 +529,80 @@
       </div>
       <h1>IT Support Portal</h1>
       <p>Silakan isi formulir di bawah ini jika Anda mengalami kendala teknis</p>
+      <div class="admin-nav-wrap">
+        <a href="login.html" class="admin-btn">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>ADMIN</span>
+        </a>
+      </div>
     </div>
 
-    <form id="troubleForm" class="form-grid">
+    <form id="troubleForm" class="form-grid" novalidate>
       <div class="form-row">
-        <div class="form-group">
+        <div class="form-group" data-field="nama">
           <label for="nama"><i class="fa-solid fa-user"></i> Nama Lengkap</label>
-          <input type="text" id="nama" name="nama" required placeholder="John Doe">
+          <input type="text" id="nama" name="nama" required maxlength="80" autocomplete="name" placeholder="Contoh: Budi Santoso">
+          <div class="field-error" id="err-nama"></div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" data-field="email">
           <label for="email"><i class="fa-solid fa-envelope"></i> Email Staff</label>
-          <input type="email" id="email" name="email" required placeholder="nama@perusahaan.com">
+          <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" placeholder="nama@perusahaan.com">
+          <div class="field-error" id="err-email"></div>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label for="tanggal"><i class="fa-solid fa-calendar-days"></i> Tanggal</label>
-        <input type="date" id="tanggal" name="tanggal" required>
       </div>
 
       <div class="form-row">
-        <div class="form-group">
+        <div class="form-group" data-field="tanggal">
+          <label for="tanggal"><i class="fa-solid fa-calendar-days"></i> Tanggal</label>
+          <input type="date" id="tanggal" name="tanggal" required>
+          <div class="field-error" id="err-tanggal"></div>
+        </div>
+
+        <div class="form-group" data-field="whatsapp">
+          <label for="whatsapp"><i class="fa-brands fa-whatsapp"></i> Nomer Whatsapp</label>
+          <input type="tel" id="whatsapp" name="whatsapp" required maxlength="15" inputmode="numeric" autocomplete="tel" placeholder="081234567890">
+          <div class="wa-status" id="waStatus"></div>
+          <div class="field-error" id="err-whatsapp"></div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" data-field="divisi">
           <label for="divisiSearch"><i class="fa-solid fa-building"></i> Departement / Divisi</label>
           <div class="search-select" id="divisiSelect">
-            <input type="text" id="divisiSearch" autocomplete="off" placeholder="Cari / pilih Departement..." aria-label="Cari Departement atau Divisi" required>
+            <input type="text" id="divisiSearch" autocomplete="off" maxlength="50" placeholder="Cari / pilih Departement..." aria-label="Cari Departement atau Divisi" required>
             <input type="hidden" id="divisi" name="divisi" required>
             <button type="button" class="search-select-arrow" aria-label="Buka pilihan departement">
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="search-select-menu" id="divisiMenu" role="listbox"></div>
           </div>
+          <div class="field-error" id="err-divisi"></div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" data-field="kategori">
           <label for="kategoriSearch"><i class="fa-solid fa-list-check"></i> Kategori Issue</label>
           <div class="search-select" id="kategoriSelect">
-            <input type="text" id="kategoriSearch" autocomplete="off" placeholder="Pilih Kategori Issue..." aria-label="Pilih Kategori Issue" required>
+            <input type="text" id="kategoriSearch" autocomplete="off" maxlength="50" placeholder="Pilih Kategori Issue..." aria-label="Pilih Kategori Issue" required>
             <input type="hidden" id="kategori" name="kategori" required>
             <button type="button" class="search-select-arrow" aria-label="Buka pilihan kategori">
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="search-select-menu" id="kategoriMenu" role="listbox"></div>
           </div>
+          <div class="field-error" id="err-kategori"></div>
         </div>
       </div>
 
-      <div class="form-group">
+      <div class="form-group" data-field="deskripsi">
         <label for="deskripsi"><i class="fa-solid fa-align-left"></i> Rincian Kendala</label>
-        <textarea id="deskripsi" name="deskripsi" required placeholder="Jelaskan detail kendala yang terjadi, lokasi, atau pesan error yang muncul..."></textarea>
+        <textarea id="deskripsi" name="deskripsi" required maxlength="1000" placeholder="Jelaskan detail kendala yang terjadi, lokasi/ruangan, dan pesan error yang muncul (min. 15 karakter &amp; 3 kata)..."></textarea>
+        <div class="field-meta-row">
+          <span>Minimal 15 karakter &amp; 3 kata yang jelas</span>
+          <span id="deskripsiCounter">0/1000 karakter · 0 kata</span>
+        </div>
+        <div class="field-error" id="err-deskripsi"></div>
       </div>
 
       <button type="submit" id="submitBtn">
@@ -504,13 +621,42 @@
 
 <script>
   // GANTI DENGAN WEB APP URL HASIL DEPLOYMENT GOOGLE APPS SCRIPT
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzywLbKG-5-BZPiudte3G8qwLH635mMgNMSVkeFwY1i2_QIQLYdF4thPyhQIbunJ05K/exec';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwK9zdTKENnaAHrByRLIpp6vEk6NEfUoHLt4LVg7zc-mnhL_bN6GhNnqKruDmybeP6f/exec';
 
   const form = document.getElementById('troubleForm');
   const statusDiv = document.getElementById('status');
   const submitBtn = document.getElementById('submitBtn');
+  const namaInput = document.getElementById('nama');
+  const emailInput = document.getElementById('email');
   const tanggalInput = document.getElementById('tanggal');
-  tanggalInput.value = new Date().toISOString().slice(0, 10);
+  const whatsappInput = document.getElementById('whatsapp');
+  const deskripsiInput = document.getElementById('deskripsi');
+  const deskripsiCounter = document.getElementById('deskripsiCounter');
+  const waStatusEl = document.getElementById('waStatus');
+
+  function formatLocalDate(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+
+  function formatLocalTime(dateObj) {
+    const h = String(dateObj.getHours()).padStart(2, '0');
+    const m = String(dateObj.getMinutes()).padStart(2, '0');
+    const s = String(dateObj.getSeconds()).padStart(2, '0');
+    return h + ':' + m + ':' + s;
+  }
+
+  function setupTanggalBounds() {
+    const today = new Date();
+    const minDate = new Date();
+    minDate.setDate(today.getDate() - 30);
+    tanggalInput.max = formatLocalDate(today);
+    tanggalInput.min = formatLocalDate(minDate);
+    tanggalInput.value = formatLocalDate(today);
+  }
+  setupTanggalBounds();
 
   // Searchable Kategori Issue + pilihan Lainnya yang bisa diketik
   const kategoriSelect = document.getElementById('kategoriSelect');
@@ -577,6 +723,7 @@
     kategoriHidden.value = value;
     kategoriSearch.setCustomValidity('');
     closeKategori();
+    validateKategori();
   }
 
   kategoriSearch.addEventListener('focus', openKategori);
@@ -610,22 +757,20 @@
   const divisiArrow = divisiSelect.querySelector('.search-select-arrow');
 
   const DEPARTMENTS = [
-  
+    'ADMIN FASILITAS GALANGAN',
+    'CREATIV',
+    'DOCUMENT CONTROL ( DC )',
+    'GA',
+    'GUDANG',
     'HR',
     'HSSE',
     'IT',
     'KEUANGAN',
-    'PURCHASING',
-    'SECURITY',
-    'GUDANG',
+    'MARKOM ( MARKETING KOMERSIAL )',
     'PRODUKSI',
-    'CREATIVE',
-    'MARKETING & COMMERCIAL',
-    'Project Engineer',
-    'QC',
-    'GA',
+    'PURCHASING',
     'SCM',
-    'Document Control',
+    'SECURITY',
     'LAINYA'
   ];
 
@@ -679,6 +824,7 @@
     divisiHidden.value = value;
     divisiSearch.setCustomValidity('');
     closeDivisi();
+    validateDivisi();
   }
 
   divisiSearch.addEventListener('focus', openDivisi);
@@ -718,6 +864,424 @@
   kategoriSearch.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeKategori();
   });
+
+  // =========================================================
+  // VALIDASI KETAT SELURUH INPUT & CEK WA ASLI VIA FONNTE
+  // =========================================================
+  const waCheckCache = new Map();
+  let waCheckSeq = 0;
+
+  function setFieldState(fieldName, errorMessage) {
+    const group = form.querySelector('.form-group[data-field="' + fieldName + '"]');
+    const errEl = document.getElementById('err-' + fieldName);
+    if (!group || !errEl) return !errorMessage;
+
+    if (errorMessage) {
+      group.classList.add('invalid');
+      group.classList.remove('valid');
+      errEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> <span></span>';
+      errEl.querySelector('span').textContent = errorMessage;
+      errEl.classList.add('visible');
+      return false;
+    }
+
+    group.classList.remove('invalid');
+    group.classList.add('valid');
+    errEl.textContent = '';
+    errEl.classList.remove('visible');
+    return true;
+  }
+
+  function clearAllFieldStates() {
+    form.querySelectorAll('.form-group').forEach(g => {
+      g.classList.remove('invalid', 'valid');
+    });
+    form.querySelectorAll('.field-error').forEach(el => {
+      el.textContent = '';
+      el.classList.remove('visible');
+    });
+    setWaStatus('', '');
+  }
+
+  function setWaStatus(mode, text) {
+    if (!mode || !text) {
+      waStatusEl.className = 'wa-status';
+      waStatusEl.textContent = '';
+      return;
+    }
+    waStatusEl.className = 'wa-status ' + mode;
+    const iconClass = mode === 'checking'
+      ? 'fa-solid fa-circle-notch fa-spin'
+      : (mode === 'valid' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark');
+    waStatusEl.innerHTML = '<i class="' + iconClass + '"></i> <span></span>';
+    waStatusEl.querySelector('span').textContent = text;
+  }
+
+  function isGibberishText(text) {
+    const s = String(text || '').trim().toLowerCase();
+    if (!s) return true;
+    if (/(.)\1{3,}/i.test(s)) return true;
+
+    const banned = [
+      'tes', 'test', 'testing', 'coba', 'percobaan', 'asdf', 'asdfg', 'asdfgh',
+      'qwerty', 'qwert', 'zxcv', 'zxcvb', 'qaz', 'wsx', 'abc', 'abcd',
+      'xxx', 'xxxx', 'dummy', 'fake', 'ngasal', 'bebas', 'kosong', 'none', 'null'
+    ];
+    if (banned.includes(s)) return true;
+
+    const tokens = s.split(/\s+/).filter(Boolean);
+    if (tokens.length > 0 && tokens.every(t => banned.includes(t))) return true;
+
+    const lettersOnly = s.replace(/[^a-zà-ÿ]/gi, '');
+    if (lettersOnly.length >= 4 && !/[aiueo]/i.test(lettersOnly)) return true;
+
+    return false;
+  }
+
+  function normalizeWaDigits(raw) {
+    let digits = String(raw || '').replace(/[^\d]/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    return digits;
+  }
+
+  function validateNama() {
+    const v = namaInput.value.trim();
+    if (!v) return setFieldState('nama', 'Nama lengkap wajib diisi.');
+    if (v.length < 3 || v.length > 80) {
+      return setFieldState('nama', 'Nama lengkap harus 3-80 karakter.');
+    }
+    if (/[^a-zA-ZÀ-ÿ\s'.,-]/.test(v)) {
+      return setFieldState('nama', 'Nama lengkap tidak boleh berisi angka atau simbol aneh.');
+    }
+    if (v.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 3) {
+      return setFieldState('nama', 'Nama lengkap minimal mengandung 3 huruf.');
+    }
+    if (isGibberishText(v)) {
+      return setFieldState('nama', 'Masukkan nama lengkap asli (bukan kata percobaan/acak).');
+    }
+    return setFieldState('nama', '');
+  }
+
+  function validateEmail() {
+    const v = emailInput.value.trim().toLowerCase();
+    if (!v) return setFieldState('email', 'Email staff wajib diisi.');
+    if (v.length > 120 || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(v)) {
+      return setFieldState('email', 'Format email tidak valid (contoh: nama@perusahaan.com).');
+    }
+    const [localPart, domain] = v.split('@');
+    if (localPart.length < 2 || /(.)\1{4,}/.test(localPart)) {
+      return setFieldState('email', 'Nama akun email terlihat tidak valid.');
+    }
+    const blockedDomains = [
+      'example.com', 'test.com', 'fake.com', 'dummy.com', 'mailinator.com',
+      'tempmail.com', 'yopmail.com', '10minutemail.com', 'guerrillamail.com',
+      'sharklasers.com', 'trashmail.com'
+    ];
+    if (blockedDomains.includes(domain)) {
+      return setFieldState('email', 'Gunakan email asli, bukan email dummy/sementara.');
+    }
+    const typos = {
+      'gmial.com': 'gmail.com',
+      'gmal.com': 'gmail.com',
+      'gamil.com': 'gmail.com',
+      'yaho.com': 'yahoo.com',
+      'yahooo.com': 'yahoo.com',
+      'outlok.com': 'outlook.com'
+    };
+    if (typos[domain]) {
+      return setFieldState('email', 'Domain email salah ketik. Maksud Anda @' + typos[domain] + '?');
+    }
+    return setFieldState('email', '');
+  }
+
+  function validateTanggal() {
+    const v = tanggalInput.value;
+    if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      return setFieldState('tanggal', 'Tanggal wajib dipilih dengan format yang valid.');
+    }
+    const todayStr = formatLocalDate(new Date());
+    const minObj = new Date();
+    minObj.setDate(minObj.getDate() - 30);
+    const minStr = formatLocalDate(minObj);
+    if (v > todayStr) {
+      return setFieldState('tanggal', 'Tanggal tidak boleh melebihi hari ini.');
+    }
+    if (v < minStr) {
+      return setFieldState('tanggal', 'Tanggal maksimal 30 hari terakhir.');
+    }
+    return setFieldState('tanggal', '');
+  }
+
+  function validateWhatsappFormat() {
+    const raw = whatsappInput.value.trim();
+    if (!raw) return setFieldState('whatsapp', 'Nomer Whatsapp wajib diisi.');
+    if (/[^\d]/.test(raw)) {
+      return setFieldState('whatsapp', 'Nomer Whatsapp hanya boleh berisi angka.');
+    }
+    const normalized = normalizeWaDigits(raw);
+    if (!normalized.startsWith('628')) {
+      return setFieldState('whatsapp', 'Nomer Whatsapp harus diawali 08 atau 628.');
+    }
+    if (normalized.length < 11 || normalized.length > 15) {
+      return setFieldState('whatsapp', 'Panjang Nomer Whatsapp harus 10-14 digit (contoh: 081234567890).');
+    }
+    if (!/^628(1[1-9]|2[1-3]|3[1-8]|5[1-9]|7[7-8]|8[1-9]|9[5-9])/.test(normalized)) {
+      return setFieldState('whatsapp', 'Prefix nomor operator Indonesia tidak valid.');
+    }
+    const localPart = normalized.slice(2);
+    if (/(.)\1{5,}/.test(localPart)) {
+      return setFieldState('whatsapp', 'Nomer Whatsapp tidak valid (terlalu banyak angka sama berulang).');
+    }
+    const seqPatterns = ['0123456', '1234567', '2345678', '3456789', '9876543', '8765432', '7654321', '6543210'];
+    if (seqPatterns.some(seq => localPart.includes(seq))) {
+      return setFieldState('whatsapp', 'Nomer Whatsapp tidak valid (pola angka berurutan).');
+    }
+    return setFieldState('whatsapp', '');
+  }
+
+  function validateDivisi() {
+    const val = divisiHidden.value.trim();
+    if (!val) {
+      return setFieldState('divisi', divisiSelect.classList.contains('other-mode')
+        ? 'Silakan ketik nama Departement / Divisi.'
+        : 'Silakan pilih Departement / Divisi dari daftar.');
+    }
+    if (val.length < 2 || val.length > 50) {
+      return setFieldState('divisi', 'Departement / Divisi harus 2-50 karakter.');
+    }
+    if (/[^a-zA-ZÀ-ÿ0-9\s&/.\-()]/.test(val)) {
+      return setFieldState('divisi', 'Departement / Divisi mengandung karakter yang tidak diizinkan.');
+    }
+    if (val.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 2 || isGibberishText(val)) {
+      return setFieldState('divisi', 'Masukkan nama Departement / Divisi yang valid.');
+    }
+    return setFieldState('divisi', '');
+  }
+
+  function validateKategori() {
+    const val = kategoriHidden.value.trim();
+    if (!val) {
+      return setFieldState('kategori', kategoriSelect.classList.contains('other-mode')
+        ? 'Silakan ketik Kategori Issue.'
+        : 'Silakan pilih Kategori Issue dari daftar.');
+    }
+    if (val.length < 3 || val.length > 50) {
+      return setFieldState('kategori', 'Kategori Issue harus 3-50 karakter.');
+    }
+    if (/[^a-zA-ZÀ-ÿ0-9\s&/.\-()]/.test(val)) {
+      return setFieldState('kategori', 'Kategori Issue mengandung karakter yang tidak diizinkan.');
+    }
+    if (val.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 3 || isGibberishText(val)) {
+      return setFieldState('kategori', 'Masukkan Kategori Issue yang valid.');
+    }
+    return setFieldState('kategori', '');
+  }
+
+  function validateDeskripsi() {
+    const v = deskripsiInput.value.trim();
+    if (!v) return setFieldState('deskripsi', 'Rincian kendala wajib diisi.');
+    if (v.length < 15 || v.length > 1000) {
+      return setFieldState('deskripsi', 'Rincian kendala harus 15-1000 karakter.');
+    }
+    const words = v.split(/\s+/).filter(w => w.length >= 2);
+    if (words.length < 3) {
+      return setFieldState('deskripsi', 'Rincian kendala minimal terdiri dari 3 kata yang jelas.');
+    }
+    if (v.replace(/[^a-zA-ZÀ-ÿ]/g, '').length < 10 || isGibberishText(v)) {
+      return setFieldState('deskripsi', 'Jelaskan kendala dengan kalimat asli yang jelas (bukan teks acak/percobaan).');
+    }
+    return setFieldState('deskripsi', '');
+  }
+
+  function callJsonpEndpoint(action, params) {
+    return new Promise((resolve, reject) => {
+      const callbackName = 'portalCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => { cleanup(); reject(new Error('Timeout validasi server.')); }, 10000);
+
+      window[callbackName] = data => {
+        clearTimeout(timeout);
+        cleanup();
+        resolve(data);
+      };
+
+      function cleanup() {
+        delete window[callbackName];
+        script.remove();
+      }
+
+      script.onerror = () => {
+        clearTimeout(timeout);
+        cleanup();
+        reject(new Error('Gagal menghubungi server validasi WhatsApp.'));
+      };
+
+      const query = new URLSearchParams({
+        action,
+        ...params,
+        callback: callbackName,
+        _ts: String(Date.now())
+      });
+      script.src = SCRIPT_URL + '?' + query.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  async function verifyWhatsAppReal(force = false) {
+    if (!validateWhatsappFormat()) {
+      setWaStatus('', '');
+      return false;
+    }
+
+    const normalized = normalizeWaDigits(whatsappInput.value.trim());
+    if (!force && waCheckCache.has(normalized)) {
+      const cached = waCheckCache.get(normalized);
+      if (cached.valid) {
+        setWaStatus('valid', 'Nomor WhatsApp aktif & terdaftar.');
+        setFieldState('whatsapp', '');
+        return true;
+      }
+      setWaStatus('invalid', cached.error);
+      setFieldState('whatsapp', cached.error);
+      return false;
+    }
+
+    const seq = ++waCheckSeq;
+    setWaStatus('checking', 'Memeriksa keaktifan nomor WhatsApp...');
+
+    try {
+      let data = null;
+      if (window.location.protocol !== 'file:') {
+        try {
+          const query = new URLSearchParams({
+            action: 'validateWa',
+            whatsapp: normalized,
+            _ts: String(Date.now())
+          });
+          const res = await fetch(SCRIPT_URL + '?' + query.toString(), { method: 'GET', redirect: 'follow' });
+          data = JSON.parse(await res.text());
+        } catch (_) {
+          data = null;
+        }
+      }
+
+      if (!data) {
+        data = await callJsonpEndpoint('validateWa', { whatsapp: normalized });
+      }
+
+      if (seq !== waCheckSeq) return false;
+
+      if (data && data.result === 'success' && data.valid === true) {
+        waCheckCache.set(normalized, { valid: true, error: '' });
+        setWaStatus('valid', 'Nomor WhatsApp aktif & terdaftar.');
+        setFieldState('whatsapp', '');
+        return true;
+      }
+
+      const errMsg = (data && data.error) || 'Nomor tidak terdaftar / tidak aktif di WhatsApp. Gunakan nomor WA asli.';
+      if (data && data.checked === true) {
+        waCheckCache.set(normalized, { valid: false, error: errMsg });
+      }
+      setWaStatus('invalid', errMsg);
+      setFieldState('whatsapp', errMsg);
+      return false;
+    } catch (err) {
+      if (seq !== waCheckSeq) return false;
+      const errMsg = (err && err.message) || 'Gagal memverifikasi nomor WhatsApp asli.';
+      setWaStatus('invalid', errMsg);
+      setFieldState('whatsapp', errMsg);
+      return false;
+    }
+  }
+
+  function updateDeskripsiCounter() {
+    const v = deskripsiInput.value.trim();
+    const len = v.length;
+    const words = v ? v.split(/\s+/).filter(w => w.length >= 2).length : 0;
+    deskripsiCounter.textContent = len + '/1000 karakter · ' + words + ' kata';
+  }
+
+  // Filter input real-time agar tidak bisa diisi karakter ngawur
+  namaInput.addEventListener('input', () => {
+    const cleaned = namaInput.value
+      .replace(/[^a-zA-ZÀ-ÿ\s'.,-]/g, '')
+      .replace(/\s{2,}/g, ' ');
+    if (namaInput.value !== cleaned) namaInput.value = cleaned;
+    if (namaInput.closest('.form-group').classList.contains('invalid')) validateNama();
+  });
+  namaInput.addEventListener('blur', validateNama);
+
+  emailInput.addEventListener('input', () => {
+    const cleaned = emailInput.value.replace(/\s+/g, '');
+    if (emailInput.value !== cleaned) emailInput.value = cleaned;
+    if (emailInput.closest('.form-group').classList.contains('invalid')) validateEmail();
+  });
+  emailInput.addEventListener('blur', () => {
+    emailInput.value = emailInput.value.trim().toLowerCase();
+    validateEmail();
+  });
+
+  tanggalInput.addEventListener('change', validateTanggal);
+  tanggalInput.addEventListener('blur', validateTanggal);
+
+  whatsappInput.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length === 1 && !/\d/.test(e.key)) {
+      e.preventDefault();
+      setFieldState('whatsapp', 'Nomer Whatsapp hanya boleh angka (0-9).');
+    }
+  });
+  whatsappInput.addEventListener('input', () => {
+    const digitsOnly = whatsappInput.value.replace(/[^\d]/g, '').slice(0, 15);
+    if (whatsappInput.value !== digitsOnly) {
+      whatsappInput.value = digitsOnly;
+    }
+    setWaStatus('', '');
+    if (whatsappInput.closest('.form-group').classList.contains('invalid')) {
+      validateWhatsappFormat();
+    }
+  });
+  whatsappInput.addEventListener('blur', () => {
+    if (validateWhatsappFormat()) {
+      verifyWhatsAppReal(false);
+    }
+  });
+
+  divisiSearch.addEventListener('input', () => {
+    if (divisiSelect.classList.contains('other-mode')) {
+      const cleaned = divisiSearch.value.replace(/[^a-zA-ZÀ-ÿ0-9\s&/.\-()]/g, '');
+      if (divisiSearch.value !== cleaned) divisiSearch.value = cleaned;
+      divisiHidden.value = divisiSearch.value.trim();
+      if (divisiSelect.closest('.form-group').classList.contains('invalid')) validateDivisi();
+    }
+  });
+  divisiSearch.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (divisiHidden.value || divisiSelect.classList.contains('other-mode')) validateDivisi();
+    }, 150);
+  });
+
+  kategoriSearch.addEventListener('input', () => {
+    if (kategoriSelect.classList.contains('other-mode')) {
+      const cleaned = kategoriSearch.value.replace(/[^a-zA-ZÀ-ÿ0-9\s&/.\-()]/g, '');
+      if (kategoriSearch.value !== cleaned) kategoriSearch.value = cleaned;
+      kategoriHidden.value = kategoriSearch.value.trim();
+      if (kategoriSelect.closest('.form-group').classList.contains('invalid')) validateKategori();
+    }
+  });
+  kategoriSearch.addEventListener('blur', () => {
+    setTimeout(() => {
+      if (kategoriHidden.value || kategoriSelect.classList.contains('other-mode')) validateKategori();
+    }, 150);
+  });
+
+  deskripsiInput.addEventListener('input', () => {
+    updateDeskripsiCounter();
+    if (deskripsiInput.closest('.form-group').classList.contains('invalid')) validateDeskripsi();
+  });
+  deskripsiInput.addEventListener('blur', validateDeskripsi);
+  updateDeskripsiCounter();
 
   function createRequestId() {
     return (window.crypto && crypto.randomUUID)
@@ -770,36 +1334,98 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
 
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Mengirim Request...</span>';
     statusDiv.className = '';
     statusDiv.style.display = 'none';
 
+    const checks = [
+      { ok: validateNama(), el: namaInput },
+      { ok: validateEmail(), el: emailInput },
+      { ok: validateTanggal(), el: tanggalInput },
+      { ok: validateWhatsappFormat(), el: whatsappInput },
+      { ok: validateDivisi(), el: divisiSearch },
+      { ok: validateKategori(), el: kategoriSearch },
+      { ok: validateDeskripsi(), el: deskripsiInput }
+    ];
+
+    const firstFailed = checks.find(c => !c.ok);
+    if (firstFailed) {
+      statusDiv.className = 'error';
+      statusDiv.innerHTML =
+        '<i class="fa-solid fa-triangle-exclamation"></i> Harap lengkapi dan perbaiki input yang ditandai merah sebelum mengirim.';
+      statusDiv.style.display = 'block';
+      firstFailed.el.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Memverifikasi Nomor WA...</span>';
+
+    const waRealOk = await verifyWhatsAppReal(false);
+    if (!waRealOk) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Kirim Trouble Request</span>';
+      statusDiv.className = 'error';
+      statusDiv.innerHTML =
+        '<i class="fa-solid fa-triangle-exclamation"></i> Nomer Whatsapp harus nomor aktif yang terdaftar di WhatsApp.';
+      statusDiv.style.display = 'block';
+      whatsappInput.focus();
+      return;
+    }
+
+    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Mengirim Request...</span>';
+
     const requestId = createRequestId();
+    const jamKirim = formatLocalTime(new Date());
     const payload = {
       requestId,
-      nama: form.nama.value.trim(),
-      email: form.email.value.trim(),
-      tanggal: form.tanggal.value,
-      divisi: form.divisi.value.trim(),
-      kategori: form.kategori.value,
-      deskripsi: form.deskripsi.value.trim()
+      jamKirim,
+      nama: namaInput.value.trim(),
+      email: emailInput.value.trim().toLowerCase(),
+      tanggal: tanggalInput.value,
+      whatsapp: whatsappInput.value.trim(),
+      divisi: divisiHidden.value.trim(),
+      kategori: kategoriHidden.value.trim(),
+      deskripsi: deskripsiInput.value.trim()
     };
 
     try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+      let postResp = null;
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const text = await res.text();
+          postResp = JSON.parse(text);
+        } catch (_) {
+          postResp = null;
+        }
+      }
+
+      if (postResp && postResp.result === 'error') {
+        throw new Error(postResp.error || 'Gagal validasi data di server.');
+      }
+
+      if (!postResp) {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      }
 
       statusDiv.className = 'success';
       statusDiv.innerHTML =
         '<i class="fa-solid fa-circle-notch fa-spin"></i> Request diterima, mengambil nomor antrian...';
       statusDiv.style.display = 'block';
 
-      const result = await waitForQueueNumber(requestId);
+      const result = (postResp && postResp.queueNumber)
+        ? postResp
+        : await waitForQueueNumber(requestId);
 
       if (result && result.queueNumber) {
         statusDiv.innerHTML =
@@ -807,30 +1433,28 @@
           '<div style="font-size:28px;font-weight:800;margin:4px 0 8px;">🎫 ' +
           result.queueNumber + '</div>' +
           '<div style="font-size:13px;">Simpan nomor antrian ini untuk referensi laporan Anda.</div>';
-        form.reset();
-        tanggalInput.value = new Date().toISOString().slice(0, 10);
-        divisiSelect.classList.remove('other-mode');
-        divisiSearch.placeholder = 'Cari / pilih Departement...';
-        divisiHidden.value = '';
-        kategoriSelect.classList.remove('other-mode');
-        kategoriSearch.placeholder = 'Pilih Kategori Issue...';
-        kategoriHidden.value = '';
       } else {
         statusDiv.innerHTML =
           '<i class="fa-solid fa-circle-check"></i> Request sudah dikirim. Nomor antrian akan dikirim ke email Anda jika email valid.';
-        form.reset();
-        tanggalInput.value = new Date().toISOString().slice(0, 10);
-        divisiSelect.classList.remove('other-mode');
-        divisiSearch.placeholder = 'Cari / pilih Departement...';
-        divisiHidden.value = '';
-        kategoriSelect.classList.remove('other-mode');
-        kategoriSearch.placeholder = 'Pilih Kategori Issue...';
-        kategoriHidden.value = '';
       }
+
+      form.reset();
+      setupTanggalBounds();
+      updateDeskripsiCounter();
+      clearAllFieldStates();
+      divisiSelect.classList.remove('other-mode');
+      divisiSearch.placeholder = 'Cari / pilih Departement...';
+      divisiHidden.value = '';
+      kategoriSelect.classList.remove('other-mode');
+      kategoriSearch.placeholder = 'Pilih Kategori Issue...';
+      kategoriHidden.value = '';
     } catch (error) {
       statusDiv.className = 'error';
-      statusDiv.innerHTML =
-        '<i class="fa-solid fa-triangle-exclamation"></i> Gagal mengirim request. Silakan periksa koneksi dan coba lagi.';
+      statusDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> <span></span>';
+      statusDiv.querySelector('span').textContent =
+        (error && error.message && error.message !== 'Failed to fetch')
+          ? error.message
+          : 'Gagal mengirim request. Silakan periksa koneksi dan coba lagi.';
       console.error(error);
     } finally {
       submitBtn.disabled = false;
